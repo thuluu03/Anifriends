@@ -1,0 +1,36 @@
+
+.navbar {
+    background-color: rgb(105, 135, 255);
+
+    position: fixed;
+    top: 0%;
+    left: 0%;
+
+    width: 100vw;
+    height: 100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.navbar-container {
+    width: 75vw;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.navbar-container .links {
+    width: 250px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.navbar-container a {
+    text-decoration: none;
+    color: white;
+    font-size: 25px;
+}

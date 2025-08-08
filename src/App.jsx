@@ -5,7 +5,11 @@ import Forum from './pages/Forum'
 import Profile from './pages/Profile'
 import PostForm from './pages/PostForm'
 import PostDetails from './pages/PostDetails'
+import Signup from './pages/Signup'
+import Login from './pages/Login'
+import Success from './pages/Success'
 import './App.css'
+import UpdateName from './pages/UpdateName'
 
 function App() {
 
@@ -17,6 +21,10 @@ function App() {
         <Route path='/profile' element={<Profile/>}></Route>
         <Route path='/post/:id?' element={<PostForm/>}></Route>
         <Route path='/post-details/:id?' element={<PostDetails/>}></Route>
+        <Route path='/signup' element={<Signup/>}></Route>
+        <Route path='/login' element={<Login/>}></Route>
+        <Route path='/success' element={<Success/>}></Route>
+        <Route path='/update-info' element={<UpdateName/>}></Route>
       </Routes>
     </BrowserRouter>
   )

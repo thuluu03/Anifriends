@@ -13,6 +13,17 @@ const PostForm = () => {
     let params = useParams()
 
     useEffect(() => {
+        const fetchUser = async () => {
+            const { data: { user } } = await supabase.auth.getUser()
+            setInput({
+                ...input,
+                ["user"]: user
+            })
+        }
+        fetchUser()
+    }, [])
+
+    useEffect(() => {
         const fetchInput = async () => {
             const { data, error } = await supabase
                                             .from('Posts')
@@ -59,6 +70,17 @@ const PostForm = () => {
                 .select()
     }
 
+    const handleDelete = async () => {
+        const post_id = params.id
+
+        await supabase
+                .from('Posts')
+                .delete()
+                .eq('id', post_id)
+    }
+
+
+
     const handleSubmit = params.id === undefined ? handleNewPost : handleUpdate;
 
     return (
@@ -73,6 +95,12 @@ const PostForm = () => {
                         onChange={(e) => handleInput("title", e.target.value)} 
                         defaultValue={input.title} />
                 </label>
+                <label>
+                    Tags:
+                    <input
+                        type="text"
+                    />
+                </label>
 
                 <label>
                     <input 
@@ -82,6 +110,9 @@ const PostForm = () => {
                 </label>
                 <input type="submit"></input>
             </form>
+            {
+                params.id == undefined ? <></> : <button onClick={handleDelete}>Delete</button>
+            }
         </div>
     )
 }

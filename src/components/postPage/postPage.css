@@ -1,0 +1,12 @@
+.details-container {
+    width: 80vw;
+    height: 100vh;
+    position: relative;
+    top: 100px;
+}
+
+.details-container .header {
+    border: solid;
+    border-width: 1px;
+    border-radius: 20px;
+}

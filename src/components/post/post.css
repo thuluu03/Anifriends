@@ -1,0 +1,17 @@
+
+.post-container {
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 10px;
+
+    width: 60vw;
+    height: 200px;
+}
+
+.post-footer {
+    display: flex;
+    flex-direction: row;
+
+    justify-content: space-between;
+    width: 95%;
+}

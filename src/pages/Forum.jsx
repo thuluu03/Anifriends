@@ -42,11 +42,13 @@ const Forum = () => {
                     <Post
                         key={item.id}
                         post_id={item.id}
-                        user={item.user}
+                        user={item.user} // FIXME: Change column name to be 'user'
                         title={item.title}
                         images={item.images}
                         text={item.text}
                         created_at={item.created_at}
+                        tags={item.tags}
+                        like_count={item.like_count}
                     />
                 ))}
             </div>
